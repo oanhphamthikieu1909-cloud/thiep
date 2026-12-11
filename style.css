@@ -1,16 +1,19 @@
 :root{
-  --bg:#dfe7dd;--bg2:#cde1ce;--paper:rgba(250,252,248,.94);--ink:#435448;--ink2:#718276;--sage:#cde1ce;--sage-d:#718d76;--line:#c4d4c4;--shadow:rgba(57,78,61,.14);
+  --bg:#dfe7dd;--bg2:#cde1ce;--paper:#eef3ec;--ink:#36444f;--ink2:#5d6e74;--sage:#7f9d86;--sage-d:#4f6f5c;--line:#a9bfae;--shadow:rgba(54,68,79,.18);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
 }
-/* Keep the invitation in the requested light sage palette on every device. */
-:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f2b2c;--bg2:#2a3a36;--paper:#2b3a3a;--ink:#e3ece2;--ink2:#a9bcb4;--sage:#8fb097;--sage-d:#a8c9b0;--line:#4a615a;--shadow:rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f2b2c;--bg2:#2a3a36;--paper:#2b3a3a;--ink:#e3ece2;--ink2:#a9bcb4;--sage:#8fb097;--sage-d:#a8c9b0;--line:#4a615a;--shadow:rgba(0,0,0,.4);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55;text-align:center;overflow-x:hidden}
- .wash{position:fixed;inset:0;z-index:-1;background-color:var(--bg);background-image:linear-gradient(rgba(223,231,221,.12),rgba(205,225,206,.20)),url("images/tulip-sage-background.webp");background-position:center center;background-size:cover;background-repeat:no-repeat}
+.wash{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60% 40% at 12% 8%,var(--bg2),transparent 70%),
+ radial-gradient(55% 35% at 92% 38%,var(--bg2),transparent 70%),
+ radial-gradient(60% 40% at 8% 80%,var(--bg2),transparent 70%),var(--bg)}
 .page{max-width:480px;margin:0 auto;position:relative}
 section{padding:56px 28px;position:relative}
-.leaf{display:none!important}
+.leaf{position:absolute;width:120px;opacity:.55;pointer-events:none;z-index:0}
 .leaf.l{left:-34px}.leaf.r{right:-34px;transform:scaleX(-1)}
 section>*{position:relative;z-index:1}
 h1,h2,h3,p{margin:0}
@@ -128,82 +131,32 @@ footer .n{font-size:38px;margin-top:6px}
 .grid figure{margin:0;aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sage),var(--bg2));box-shadow:0 8px 20px var(--shadow);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;letter-spacing:.12em}
 .grid figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-.fl{display:none!important}
+.fl{position:absolute;width:min(48vw,240px);height:auto;opacity:.5;pointer-events:none}
 .fl.a{left:-46px;top:5vh;transform:rotate(-8deg)}
 .fl.b{right:-56px;top:44vh;transform:scaleX(-1) rotate(-6deg)}
 .fl.c{left:-64px;bottom:-40px;width:min(42vw,210px);transform:rotate(12deg)}
-.leaf{width:150px!important;opacity:.28!important}
+.leaf{width:150px!important;opacity:.4!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fl,:root:not([data-theme="light"]) .leaf{opacity:.22!important}}
 :root[data-theme="dark"] .fl,:root[data-theme="dark"] .leaf{opacity:.22!important}
 
-/* Sage wedding palette */
-.hero .std,.role,.lead,.when,.lunar,.cdt .h,.cdt .v{color:var(--sage-d)}
-.flow .it{background:linear-gradient(160deg,#9fb9a1,#cde1ce)}
-section{background:rgba(248,251,247,.28)}
-.card,.cal{background:rgba(250,252,248,.94)}
-.btn{background:#718d76}
-.music{background:rgba(250,252,248,.94)}
+.guest{margin-top:6px;padding:12px 26px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 8px 20px var(--shadow);animation:rise 1.4s .3s both}
+.guest small{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+.guest b{display:block;font-size:28px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+/* trang tạo link */
+.gen .card{text-align:left;margin-top:22px}
+.gen label.f{margin:14px 0 6px;font-size:16px}
+.gen select{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.res{display:grid;gap:12px;margin-top:22px}
+.lk{background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 6px 16px var(--shadow);text-align:left}
+.lk b{font-size:19px}.lk code{display:block;margin:6px 0 10px;font:14px/1.4 ui-monospace,Menlo,monospace;color:var(--ink2);overflow-wrap:anywhere}
+.lk .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sm{border:1px solid var(--sage-d);background:transparent;color:var(--sage-d);font:700 15px 'Cormorant Garamond',serif;padding:7px 14px;border-radius:8px;cursor:pointer}
+.sm:hover{background:var(--sage-d);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:16px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
 
-/* Mobile-first refinements: comfortable reading and touch targets on phones */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-width:320px}
-img,svg,video{max-width:100%}
-button,a,input,textarea{ -webkit-tap-highlight-color:transparent }
-button,a,.opt,.flow .it{touch-action:manipulation}
-@media (max-width:600px){
-  .page{width:100%;max-width:480px}
-  section{padding:clamp(34px,8vw,48px) clamp(16px,5vw,24px)}
-  .hero{min-height:100svh;min-height:100dvh;padding:calc(34px + env(safe-area-inset-top,0px)) 18px 34px;gap:14px}
-  .hero img{width:clamp(142px,46vw,220px);max-height:25svh;object-fit:contain}
-  .hero .std{font-size:14px;letter-spacing:.25em}
-  .hero .names{font-size:clamp(40px,11vw,54px)}
-  .hero .date{font-size:16px;letter-spacing:.15em}
-  .cue{height:34px;margin-top:8px}
-  .inv .lead{font-size:15px;letter-spacing:.09em;margin-bottom:26px}
-  .person{font-size:clamp(23px,6.5vw,29px);overflow-wrap:anywhere}
-  .amp{font-size:46px}
-  .venue-line{font-size:17px}
-  .bigdate{gap:12px}
-  .bigdate b{font-size:clamp(54px,16vw,66px)}
-  .bigdate span{font-size:17px;padding-left:11px}
-  .when{font-size:13px;letter-spacing:.09em}
-  h2.title{font-size:20px;letter-spacing:.09em}
-  .flow{height:clamp(330px,100vw,390px);margin:0 -10px;perspective:900px}
-  .flow .it{width:min(66vw,230px);height:clamp(280px,88vw,350px);margin-left:calc(min(66vw,230px) / -2);border-radius:18px}
-  .flow .it img.mk{width:72px}
-  .times{gap:clamp(18px,7vw,34px);margin-top:24px}
-  .times b{font-size:21px}
-  .times small{font-size:11px}
-  .cal{width:100%;max-width:330px;padding:13px 10px}
-  .cal td{height:32px}
-  .card{padding:22px 16px;border-radius:16px}
-  .card h3{font-size:25px}
-  .card .d{font-size:15px;line-height:1.5}
-  input[type=text],textarea{font-size:16px;padding:12px}
-  .opt{font-size:16px;padding:13px 11px;line-height:1.35}
-  .btn{min-height:48px;font-size:17px}
-  .music{right:max(12px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:46px;height:46px}
-  .map{height:clamp(190px,58vw,230px)}
-  .tl{max-width:290px}
-  .tl .r{grid-template-columns:88px 22px minmax(0,1fr);font-size:17px}
-  .tl::before{left:99px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .grid figure{border-radius:11px;font-size:13px}
-  footer{padding:38px 20px calc(42px + env(safe-area-inset-bottom,0px))}
-  footer .n{font-size:clamp(29px,8vw,36px)}
-  footer p{font-size:15px}
-}
-@media (max-width:360px){
-  body{font-size:17px}
-  .hero .names{font-size:39px}
-  .times{gap:16px}
-  .times b{font-size:19px}
-  .tl .r{grid-template-columns:78px 20px minmax(0,1fr);font-size:16px}
-  .tl::before{left:88px}
-  .flow{height:330px}
-  .flow .it{height:280px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  .hero{min-height:560px;padding-top:60px;padding-bottom:34px}
-  .hero img{width:125px;max-height:130px}
-}
+.lk{display:flex;gap:14px;align-items:flex-start}
+.lk canvas{width:112px;height:112px;flex:none;border-radius:8px;background:#fff;image-rendering:pixelated}
+.lk .body{min-width:0;flex:1}
+@media (max-width:380px){.lk{flex-direction:column}}
