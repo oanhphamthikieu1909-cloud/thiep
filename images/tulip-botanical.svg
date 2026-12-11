@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 360">
+<defs>
+ <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e5e0"/><stop offset="1" stop-color="#d9a9a8"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8fa28a"/><stop offset="1" stop-color="#d4ddc9"/></linearGradient>
+</defs>
+<path d="M100 360C94 285 94 208 100 112" fill="none" stroke="#8a9c80" stroke-width="3"/>
+<path d="M96 292C43 274 20 226 22 180C66 196 93 238 96 292Z" fill="url(#leaf)"/>
+<path d="M98 342C147 300 174 255 166 210C125 229 103 280 98 342Z" fill="url(#leaf)"/>
+<path d="M67 94C60 67 69 37 99 17C129 36 141 66 133 94C128 118 114 132 100 139C83 132 72 116 67 94Z" fill="url(#petal)" stroke="#c99c9a" stroke-width="1.2"/>
+<path d="M69 91C82 75 86 45 99 18C112 45 118 73 132 91C126 117 113 132 100 139C84 131 73 113 69 91Z" fill="#f2d2cd" opacity=".75"/>
+<path d="M99 19C96 58 96 99 100 137" fill="none" stroke="#fff6f1" stroke-width="2"/>
+<path d="M67 94C48 79 45 54 59 35C72 48 78 69 78 90M133 94C152 79 155 54 141 35C128 48 122 69 122 90" fill="#e9b9b6" stroke="#c99c9a" stroke-width="1"/>
+</svg>

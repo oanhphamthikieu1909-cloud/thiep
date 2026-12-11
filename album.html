@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><title>Album ảnh – Kiều Oanh &amp; Thiên Hải</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wash"></div>
+<main class="page"><section>
+<h1 class="title cap" style="font-size:22px;letter-spacing:.12em;margin-bottom:6px">Album ảnh</h1>
+<p class="small">Kiều Oanh &amp; Thiên Hải · 01 · 2027</p>
+<div class="grid" id="g"></div>
+<a class="ulink" href="index.html">Về trang thiệp</a>
+</section></main>
+<script>
+const g=document.getElementById('g');
+for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');const f=document.createElement('figure');
+f.innerHTML='<span>Ảnh '+i+'</span><img alt="Ảnh cưới '+i+'" src="images/'+n+'.jpg" loading="lazy" onerror="this.remove()">';g.appendChild(f);}
+</script></body></html>
