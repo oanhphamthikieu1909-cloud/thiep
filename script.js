@@ -7,7 +7,7 @@ for (let i = 0; i < N; i++) {
   const d = document.createElement('div');
   d.className = 'it'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Ảnh ' + (i + 1) + ' trên ' + N);
   d.innerHTML = '<img class="mk" alt="" src="' + LOGO + '"><span>Ảnh ' + (i + 1) + '</span><img class="ph" alt="" src="' + PHOTOS[i] + '" onerror="this.remove()">';
-  d.addEventListener('click', () => go(i)); flow.appendChild(d);
+  d.addEventListener('click', () => { if (!swiped) go(i); }); flow.appendChild(d);
 }
 function layout() {
   [...flow.children].forEach((el, i) => {
@@ -21,9 +21,9 @@ function layout() {
 }
 function go(i) { cur = (i + N) % N; layout(); restart(); }
 function restart() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setInterval(() => go(cur + 1), 3800); }
-let sx = null;
-flow.addEventListener('pointerdown', e => { sx = e.clientX; });
-flow.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 30) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+let sx = null, swiped = false;
+flow.addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+flow.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 30) { swiped = true; go(cur + (e.clientX < sx ? 1 : -1)); } sx = null; });
 flow.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 layout(); restart();
 
@@ -94,7 +94,7 @@ render();
 
 /* ===== NHẠC NỀN ===== */
 const bgm = document.getElementById('bgm'), mb = document.getElementById('music');
-mb.addEventListener('click', () => {
+if (bgm && mb) mb.addEventListener('click', () => {
   if (bgm.paused) bgm.play().then(() => mb.setAttribute('aria-pressed', 'true')).catch(() => {});
   else { bgm.pause(); mb.setAttribute('aria-pressed', 'false'); }
 });
@@ -105,18 +105,18 @@ mb.addEventListener('click', () => {
   const to = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 60);
   if (!to) return;
   document.getElementById('guestName').textContent = to;   // textContent => an toàn, không chèn HTML
-  document.getElementById('guest').hidden = false;
   document.getElementById('rn').value = to;                // điền sẵn tên ở ô Xác nhận tham dự
   document.getElementById('gn').value = to;                // và ở Sổ lưu bút
   document.title = 'Thiệp mời ' + to + ' – Kiều Oanh & Thiên Hải';
+  document.getElementById('guest').hidden = false;
 })();
 
 
 /* ===== KHU VỰC CHỦ THIỆP: tạo link + QR cho từng khách =====
-   Mở  index.html?admin=oanhhai2027  để hiện (đổi mã bên dưới thành mã của bạn).
+   Mở  index.html?admin=admin  để hiện (đổi mã bên dưới thành mã của bạn).
    Trình duyệt sẽ nhớ; link khách (?to=...) thì luôn ẩn khu vực này. */
 (function () {
-  const ADMIN_KEY = 'oanhhai2027';
+  const ADMIN_KEY = 'admin';
   const p = new URLSearchParams(location.search);
   let ok = false;
   if (p.get('admin') === ADMIN_KEY) { ok = true; try { localStorage.setItem('host', '1'); } catch (e) {} }
@@ -130,7 +130,7 @@ mb.addEventListener('click', () => {
   let list = []; try { list = JSON.parse(localStorage.getItem('hostList')) || []; } catch (e) {}
   const save = () => { try { localStorage.setItem('hostList', JSON.stringify(list)); } catch (e) {} };
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
-  const link = name => { const b = $('hBase').value.trim(); if (!b) return ''; try { const u = new URL(b, location.href); u.search = ''; u.searchParams.set('to', name); return u.href; } catch (e) { return ''; } };
+  const link = name => { const b = $('hBase').value.trim(); if (!b) return ''; try { const u = new URL(b, location.href); u.search = ''; u.hash = ''; u.searchParams.set('to', name); return u.href; } catch (e) { return ''; } };
   const msg = (name, url) => 'Trân trọng kính mời ' + name + ' đến dự lễ cưới của Kiều Oanh & Thiên Hải.\nThiệp mời: ' + url;
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); }
@@ -138,6 +138,7 @@ mb.addEventListener('click', () => {
     toast('Đã sao chép');
   }
   function qrCanvas(text) {
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
     const q = qrcode(0, 'M'); q.addData(text); q.make();
     const n = q.getModuleCount(), m = 4, cell = 8, s = cell * (n + m * 2);
     const c = document.createElement('canvas'); c.width = c.height = s;
@@ -168,21 +169,24 @@ mb.addEventListener('click', () => {
       const b = document.createElement('b'); b.textContent = name;
       const cd = document.createElement('code'); cd.textContent = url || '(hãy nhập link thiệp ở trên)';
       const a = document.createElement('div'); a.className = 'acts';
-      const mk = (t, fn) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'sm'; k.textContent = t; k.onclick = fn; a.appendChild(k); };
-      mk('Sao chép link', () => copy(url));
-      mk('Sao chép lời mời', () => copy(msg(name, url)));
-      mk('Tải QR', () => download(name, url));
-      if (navigator.share) mk('Gửi…', () => navigator.share({ title: 'Thiệp mời', text: msg(name, url), url }).catch(() => {}));
-      mk('Xóa', () => { list.splice(i, 1); save(); draw(); });
+      const mk = (t, fn, cls) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'sm' + (cls ? ' ' + cls : ''); k.textContent = t; k.onclick = fn; a.appendChild(k); };
+      if (url) {
+        mk('Sao chép link', () => copy(url));
+        mk('Sao chép lời mời', () => copy(msg(name, url)));
+        mk('Tải QR', () => download(name, url));
+      }
+      if (url && navigator.share) mk('Gửi…', () => navigator.share({ title: 'Thiệp mời', text: msg(name, url), url }).catch(() => {}));
+      mk('Xóa', () => { list.splice(i, 1); save(); draw(); }, 'del');
       body.append(b, cd, a);
-      if (url) { const qc = qrCanvas(url); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', 'Mã QR thiệp mời ' + name); d.append(qc); }
+      if (url) { const qc = qrCanvas(url); qc.className = 'qr'; qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', 'Mã QR thiệp mời ' + name); d.append(qc); }
       d.append(body); res.appendChild(d);
     });
   }
-  function addName(name) { name = name.replace(/\s+/g, ' ').trim().slice(0, 60); if (!name || list.includes(name)) return; list.push(name); save(); draw(); }
+  function addName(name) { name = name.replace(/\s+/g, ' ').trim().slice(0, 60); if (!name) return; if (list.includes(name)) { toast('Đã có: ' + name); return; } list.push(name); save(); draw(); }
   const need = () => { if (!$('hBase').value.trim()) { $('hErr').textContent = 'Nhập link thiệp trước.'; return false; } $('hErr').textContent = ''; return true; };
   $('hAdd').onclick = () => { if (!need()) return; if (!$('hN').value.trim()) { $('hErr').textContent = 'Nhập tên khách.'; return; } addName($('hT').value + ' ' + $('hN').value); $('hN').value = ''; };
-  $('hAddAll').onclick = () => { if (!need()) return; $('hBulk').value.split('\n').forEach(addName); $('hBulk').value = ''; };
+  $('hAddAll').onclick = () => { if (!need()) return; if (!$('hBulk').value.trim()) { $('hErr').textContent = 'Dán danh sách khách vào ô bên trên.'; return; } $('hBulk').value.split(/\r?\n/).forEach(addName); $('hBulk').value = ''; };
+  $('hN').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('hAdd').click(); } });
   $('hBase').addEventListener('input', draw);
   $('hCopyAll').onclick = () => copy(list.map(n => n + ': ' + link(n)).join('\n'));
   draw();
