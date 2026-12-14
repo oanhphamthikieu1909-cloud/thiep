@@ -6,6 +6,8 @@
   --ink2: #718276;
   --sage: #cde1ce;
   --sage-d: #718d76;
+  --line: rgba(113,141,118,.35);
+  --shadow: rgba(67,84,72,.16);
 }
 /* Keep the invitation in the requested light sage palette on every device. */
 :root{color-scheme:light}
@@ -14,10 +16,9 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55;text-align:center;overflow-x:hidden}
  .wash{position:fixed;inset:0;z-index:-1;background-color:var(--bg);background-image:linear-gradient(rgba(223,231,221,.12),rgba(205,225,206,.20)),url("images/tulip-sage-background.webp");background-position:center center;background-size:cover;background-repeat:no-repeat}
 .page{max-width:480px;margin:0 auto;position:relative}
-section{padding:56px 28px;position:relative}
-.leaf{display:none!important}
-.leaf.l{left:-34px}.leaf.r{right:-34px;transform:scaleX(-1)}
+section{padding:56px 28px;position:relative;background:rgba(248,251,247,.28)}
 section>*{position:relative;z-index:1}
+[hidden]{display:none!important}
 h1,h2,h3,p{margin:0}
 .script{font-family:'Great Vibes','Cormorant Garamond',cursive;font-weight:400}
 .cap{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -47,7 +48,7 @@ h1,h2,h3,p{margin:0}
 .lunar{font-size:14px;color:var(--sage-d);letter-spacing:.07em;margin-top:14px;text-transform:uppercase;font-weight:600}
 
 /* album */
-h2.title{font-size:22px;letter-spacing:.12em;margin-bottom:22px}
+h2.title,h1.title{font-size:22px;letter-spacing:.12em;margin-bottom:22px}
 .flow{position:relative;height:430px;perspective:1100px;touch-action:pan-y;user-select:none;margin:0 -28px}
 .flow .it{position:absolute;left:50%;top:0;width:230px;height:360px;margin-left:-115px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--sage),var(--bg2));box-shadow:0 14px 30px var(--shadow);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#fff;cursor:pointer}
 .flow .it img.mk{width:90px;opacity:.9;filter:brightness(0) invert(1)}
@@ -91,8 +92,6 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
 .opt:has(input:checked) i{background:var(--sage-d);color:#fff}
 .opt:has(input:focus-visible){outline:2px solid var(--sage-d)}
 .btn{display:block;width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:var(--sage-d);color:#fff;font:700 18px 'Cormorant Garamond',serif;letter-spacing:.06em;cursor:pointer}
-:root[data-theme="dark"] .btn{color:#10201b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10201b}}
 .btn:hover{filter:brightness(1.08)}
 .ok{display:none;padding:18px 0}
 .ok.show{display:block}.ok h3{font-size:26px}
@@ -133,18 +132,10 @@ footer .n{font-size:38px;margin-top:6px}
 .grid figure{margin:0;aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sage),var(--bg2));box-shadow:0 8px 20px var(--shadow);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;letter-spacing:.12em}
 .grid figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-.fl{display:none!important}
-.fl.a{left:-46px;top:5vh;transform:rotate(-8deg)}
-.fl.b{right:-56px;top:44vh;transform:scaleX(-1) rotate(-6deg)}
-.fl.c{left:-64px;bottom:-40px;width:min(42vw,210px);transform:rotate(12deg)}
-.leaf{width:150px!important;opacity:.28!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fl,:root:not([data-theme="light"]) .leaf{opacity:.22!important}}
-:root[data-theme="dark"] .fl,:root[data-theme="dark"] .leaf{opacity:.22!important}
 
 /* Sage wedding palette */
 .hero .std,.role,.lead,.when,.lunar,.cdt .h,.cdt .v{color:var(--sage-d)}
 .flow .it{background:linear-gradient(160deg,#9fb9a1,#cde1ce)}
-section{background:rgba(248,251,247,.28)}
 .card,.cal{background:rgba(250,252,248,.94)}
 .btn{background:#718d76}
 .music{background:rgba(250,252,248,.94)}
@@ -172,7 +163,7 @@ button,a,.opt,.flow .it{touch-action:manipulation}
   .bigdate b{font-size:clamp(54px,16vw,66px)}
   .bigdate span{font-size:17px;padding-left:11px}
   .when{font-size:13px;letter-spacing:.09em}
-  h2.title{font-size:20px;letter-spacing:.09em}
+  h2.title,h1.title{font-size:20px;letter-spacing:.09em}
   .flow{height:clamp(330px,100vw,390px);margin:0 -10px;perspective:900px}
   .flow .it{width:min(66vw,230px);height:clamp(280px,88vw,350px);margin-left:calc(min(66vw,230px) / -2);border-radius:18px}
   .flow .it img.mk{width:72px}
@@ -212,18 +203,47 @@ button,a,.opt,.flow .it{touch-action:manipulation}
   .hero{min-height:560px;padding-top:60px;padding-bottom:34px}
   .hero img{width:125px;max-height:130px}
 }
-.wash {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(
-      rgba(223,231,221,.12),
-      rgba(205,225,206,.20)
-    ),
-    url("images/tulip-sage-background.webp");
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
+
+/* ===== Lời chào khách (?to=...) ===== */
+.guest{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+.guest b{display:block;margin-top:4px;font-family:'Great Vibes','Cormorant Garamond',cursive;font-size:clamp(34px,10vw,44px);font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);overflow-wrap:anywhere}
+
+/* ===== Thành phần dùng chung (đồng bộ form) ===== */
+.card .d.strong{font-weight:700;color:var(--ink)}
+.ok .ulink{margin-top:12px}
+.gb textarea{margin-top:12px}
+.gb .btn{margin-top:8px}
+.btn.ghost{background:transparent;color:var(--sage-d);border:1.5px solid var(--sage-d)}
+select{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23718d76' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:10px;padding:12px 38px 12px 14px;outline:none;appearance:none;-webkit-appearance:none}
+select:focus-visible{outline:2px solid var(--sage-d);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:16px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Khu vực chủ thiệp: tạo link & QR ===== */
+.host .small{margin:-8px 0 22px}
+.host .card{text-align:left}
+.host .card label.f:first-child{margin-top:0}
+.host .row{margin-top:18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px}
+.host label.f.gap{margin-top:26px}
+.host .btn{margin-top:18px}
+.host .err{text-align:center}
+.res{display:grid;gap:14px;margin:24px 0 0;text-align:left}
+.lk{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:14px;box-shadow:0 8px 22px var(--shadow)}
+.lk .qr{flex:none;width:112px;height:112px;border-radius:8px;border:1px solid var(--line);image-rendering:pixelated}
+.lk .body{min-width:0;flex:1}
+.lk b{display:block;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.lk code{display:block;margin:6px 0 10px;font:500 13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink2);overflow-wrap:anywhere;word-break:break-all}
+.lk .acts{display:flex;flex-wrap:wrap;gap:8px}
+button.sm{font:600 15px 'Cormorant Garamond',serif;letter-spacing:.03em;color:var(--sage-d);background:transparent;border:1.5px solid var(--sage-d);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+button.sm:hover{background:var(--sage-d);color:#fff}
+button.sm.del{color:#a5483f;border-color:rgba(165,72,63,.5)}
+button.sm.del:hover{background:#a5483f;color:#fff}
+.host #hCopyAll{margin-top:20px}
+@media (max-width:600px){
+  .host .row{grid-template-columns:112px minmax(0,1fr)}
+  .lk{flex-direction:column;align-items:center;text-align:center}
+  .lk .qr{width:min(60vw,200px);height:auto;aspect-ratio:1}
+  .lk .body{width:100%}
+  .lk .acts{justify-content:center}
+  select{font-size:16px}
 }
