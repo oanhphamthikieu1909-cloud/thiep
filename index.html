@@ -156,6 +156,29 @@
   <p class="empty" id="empty">Chưa có lời chúc nào. Hãy là người đầu tiên!</p>
 </section>
 
+<!-- KHU VỰC CHỦ THIỆP: chỉ hiện khi mở index.html?admin=MÃ_BÍ_MẬT (xem ADMIN_KEY trong script.js). Khách mời không thấy. -->
+<section class="host gen" id="host" hidden>
+  <h2 class="title cap">Tạo link &amp; QR mời khách</h2>
+  <p class="small">Khu vực này chỉ hiện với bạn. Khách mời mở link của họ sẽ không thấy.</p>
+  <div class="card">
+    <label class="f" for="hBase">Link thiệp</label>
+    <input type="text" id="hBase" inputmode="url">
+    <div class="row">
+      <div><label class="f" for="hT">Xưng hô</label>
+        <select id="hT"><option>Anh</option><option>Chị</option><option>Bạn</option><option>Cô</option><option>Chú</option><option>Bác</option><option>Ông</option><option>Bà</option><option>Gia đình</option><option value="">(không)</option></select></div>
+      <div><label class="f" for="hN">Tên khách</label><input type="text" id="hN" placeholder="Ví dụ: Minh Tuấn"></div>
+    </div>
+    <button class="btn" id="hAdd" type="button">Tạo link &amp; QR</button>
+    <label class="f" for="hBulk" style="margin-top:26px">Hoặc dán danh sách (mỗi dòng một khách)</label>
+    <textarea id="hBulk" placeholder="Anh Minh Tuấn&#10;Chị Thu Hà&#10;Gia đình cô Lan"></textarea>
+    <button class="btn" id="hAddAll" type="button">Tạo cho cả danh sách</button>
+    <p class="err" id="hErr" role="alert"></p>
+  </div>
+  <div class="res" id="hRes"></div>
+  <button class="btn" id="hCopyAll" type="button" hidden>Sao chép tất cả (tên + link)</button>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
 <footer>
   <img src="logo.png" alt="J &amp; H">
   <p class="script n">Kiều Oanh &amp; Thiên Hải</p>
@@ -163,6 +186,7 @@
 </footer>
 </main>
 
+<script src="qrcode.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
